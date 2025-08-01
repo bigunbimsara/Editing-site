@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexus Editor | Modern Online Editor</title>
+  <meta name="description" content="A modern online editor for text, images, and videos">
+  
+  <!-- Favicon -->
+  <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600&family=Noto+Sans+Sinhala:wght@400;600&display=swap" rel="stylesheet">
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/themes.css">
+  
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Top Navigation Bar -->
+    <nav class="navbar">
+      <div class="navbar-left">
+        <button class="sidebar-toggle" aria-label="Toggle sidebar">
+          <svg class="icon" width="24" height="24" viewBox="0 0 24 24">
+            <use href="assets/icons/menu.svg#icon"></use>
+          </svg>
+        </button>
+        <h1 class="logo">Nexus<span>Editor</span></h1>
+      </div>
+      
+      <div class="navbar-center">
+        <div class="tool-switcher">
+          <button class="tool-btn active" data-tool="text">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24">
+              <use href="assets/icons/text.svg#icon"></use>
+            </svg>
+            <span>Text</span>
+          </button>
+          <button class="tool-btn" data-tool="image">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24">
+              <use href="assets/icons/image.svg#icon"></use>
+            </svg>
+            <span>Image</span>
+          </button>
+          <button class="tool-btn" data-tool="video">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24">
+              <use href="assets/icons/video.svg#icon"></use>
+            </svg>
+            <span>Video</span>
+          </button>
+        </div>
+      </div>
+      
+      <div class="navbar-right">
+        <button class="theme-toggle" aria-label="Toggle theme">
+          <svg class="icon light-icon" width="20" height="20" viewBox="0 0 24 24">
+            <use href="assets/icons/sun.svg#icon"></use>
+          </svg>
+          <svg class="icon dark-icon" width="20" height="20" viewBox="0 0 24 24">
+            <use href="assets/icons/moon.svg#icon"></use>
+          </svg>
+        </button>
+        <button class="btn btn-primary" id="export-btn">
+          <svg class="icon" width="18" height="18" viewBox="0 0 24 24">
+            <use href="assets/icons/download.svg#icon"></use>
+          </svg>
+          <span>Export</span>
+        </button>
+        <button class="btn" id="share-btn">
+          <svg class="icon" width="18" height="18" viewBox="0 0 24 24">
+            <use href="assets/icons/share.svg#icon"></use>
+          </svg>
+          <span>Share</span>
+        </button>
+      </div>
+    </nav>
+    
+    <!-- Main App Content -->
+    <div class="app-content">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <h3>Projects</h3>
+          <button class="btn btn-icon" id="new-project-btn" aria-label="New project">
+            <svg class="icon" width="18" height="18" viewBox="0 0 24 24">
+              <use href="assets/icons/plus.svg#icon"></use>
+            </svg>
+          </button>
+        </div>
+        
+        <div class="project-list">
+          <!-- Projects will be loaded here -->
+          <div class="project-item active">
+            <div class="project-thumbnail">
+              <svg class="icon" width="24" height="24" viewBox="0 0 24 24">
+                <use href="assets/icons/file-text.svg#icon"></use>
+              </svg>
+            </div>
+            <div class="project-info">
+              <h4>Untitled Project</h4>
+              <span>Just now</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="sidebar-footer">
+          <button class="btn btn-block" id="save-project-btn">
+            <svg class="icon" width="18" height="18" viewBox="0 0 24 24">
+              <use href="assets/icons/save.svg#icon"></use>
+            </svg>
+            <span>Save Project</span>
+          </button>
+        </div>
+      </aside>
+      
+      <!-- Main Editor Area -->
+      <main class="editor-container">
+        <!-- Text Editor -->
+        <div class="editor-toolbar" id="text-toolbar">
+          <div class="toolbar-group">
+            <button class="toolbar-btn" data-command="bold">
+              <svg class="icon" width="18" height="18" viewBox="0 0 24 24">
+                <use href="assets/icons/bold.svg#icon"></use>
+              </svg>
+            </button>
+            <button class="toolbar-btn" data-command="italic">
+              <svg class="icon" width="18" height="18" viewBox="0 0 24 24">
+                <use href="assets/icons/italic.svg#icon"></use>
+              </svg>
+            </button>
+            <button class="toolbar-btn" data-command="underline">
+              <svg class="icon" width="18" height="18" viewBox="0 0 24 24">
+                <use href="assets/icons/underline.svg#icon"></use>
+              </svg>
+            </button>
+          </div>
+          
+          <div class="toolbar-group">
+            <select class="font-select" id="font-family">
+              <option value="Inter, sans-serif">Inter</option>
+              <option value="Poppins, sans-serif">Poppins</option>
+              <option value="Noto Sans Sinhala, sans-serif">Sinhala</option>
+              <option value="monospace">Monospace</option>
+            </select>
+            <select class="font-size" id="font-size">
+              <option value="12px">12px</option>
+              <option value="14px">14px</option>
+              <option value="16px" selected>16px</option>
+              <option value="18px">18px</option>
+              <option value="20px">20px</option>
+              <option value="24px">24px</option>
+              <option value="32px">32px</option>
+              <option value="48px">48px</option>
+            </select>
+          </div>
+          
+          <div class="toolbar-group">
+            <button class="toolbar-btn" data-command="alignLeft">
+              <svg class="icon" width="18" height="18" viewBox="0 0 24 24">
+                <use href="assets/icons/align-left.svg#icon"></use>
+              </svg>
+            </button>
+            <button class="toolbar-btn" data-command="alignCenter">
+              <svg class="icon" width="18" height="18" viewBox="0 0 24 24">
+                <use href="assets/icons/align-center.svg#icon"></use>
+              </svg>
+            </button>
+            <button class="toolbar-btn" data-command="alignRight">
+              <svg class="icon" width="18" height="18" viewBox="0 0 24 24">
+                <use href="assets/icons/align-right.svg#icon"></use>
+              </svg>
+            </button>
+          </div>
+          
+          <div class="toolbar-group">
+            <button class="toolbar-btn" id="ai-assist-btn">
+              <svg class="icon" width="18" height="18" viewBox="0 0 24 24">
+                <use href="assets/icons/sparkles.svg#icon"></use>
+              </svg>
+              <span>AI Assist</span>
+            </button>
+          </div>
+        </div>
+        
+        <!-- Image Editor Toolbar -->
+        <div class="editor-toolbar hidden" id="image-toolbar">
+          <div class="toolbar-group">
+            <button class="toolbar-btn" id="crop-btn">
+              <svg class="icon" width="18" height="18" viewBox="0 0 24 24">
+                <use href="assets/icons/crop.svg#icon"></use>
+              </svg>
+              <span>Crop</span>
+            </button>
+            <button class="toolbar-btn" id="resize-btn">
+              <svg class="icon" width="18" height="18" viewBox="0 0 24 24">
+                <use href="assets/icons/resize.svg#icon"></use>
+              </svg>
+              <span>Resize</span>
+            </button>
+          </div>
+          
+          <div class="toolbar-group">
+            <button class="toolbar-btn" id="filter-btn">
+              <svg class="icon" width="18" height="18" viewBox="0 0 24 24">
+                <use href="assets/icons/filter.svg#icon"></use>
+              </svg>
+              <span>Filters</span>
+            </button>
+            <button class="toolbar-btn" id="stickers-btn">
+              <svg class="icon" width="18" height="18" viewBox="0 0 24 24">
+                <use href="assets/icons/sticker.svg#icon"></use>
+              </svg>
+              <span>Stickers</span>
+            </button>
+          </div>
+          
+          <div class="toolbar-group">
+            <button class="toolbar-btn" id="upload-image-btn">
+              <svg class="icon" width="18" height="18" viewBox="0 0 24 24">
+                <use href="assets/icons/upload.svg#icon"></use>
+              </svg>
+              <span>Upload</span>
+            </button>
+          </div>
+        </div>
+        
+        <!-- Video Editor Toolbar -->
+        <div class="editor-toolbar hidden" id="video-toolbar">
+          <div class="toolbar-group">
+            <button class="toolbar-btn" id="trim-btn">
+              <svg class="icon" width="18" height="18" viewBox="0 0 24 24">
+                <use href="assets/icons/scissors.svg#icon"></use>
+              </svg>
+              <span>Trim</span>
+            </button>
+            <button class="toolbar-btn" id="cut-btn">
+              <svg class="icon" width="18" height="18" viewBox="0 0 24 24">
+                <use href="assets/icons/cut.svg#icon"></use>
+              </svg>
+              <span>Cut</span>
+            </button>
+          </div>
+          
+          <div class="toolbar-group">
+            <button class="toolbar-btn" id="add-subtitles-btn">
+              <svg class="icon" width="18" height="18" viewBox="0 0 24 24">
+                <use href="assets/icons/subtitles.svg#icon"></use>
+              </svg>
+              <span>Subtitles</span>
+            </button>
+          </div>
+          
+          <div class="toolbar-group">
+            <button class="toolbar-btn" id="upload-video-btn">
+              <svg class="icon" width="18" height="18" viewBox="0 0 24 24">
+                <use href="assets/icons/upload.svg#icon"></use>
+              </svg>
+              <span>Upload</span>
+            </button>
+          </div>
+        </div>
+        
+        <!-- Editor Content Area -->
+        <div class="editor-content">
+          <!-- Text Editor -->
+          <div class="editor-text" id="editor-text" contenteditable="true">
+            <h1>Welcome to Nexus Editor</h1>
+            <p>Start typing here or upload content to begin editing. Use the toolbar above to format your text.</p>
+            <p>Try our AI assist feature for advanced editing help!</p>
+          </div>
+          
+          <!-- Image Editor -->
+          <div class="editor-image hidden" id="editor-image">
+            <div class="image-dropzone" id="image-dropzone">
+              <svg class="icon" width="48" height="48" viewBox="0 0 24 24">
+                <use href="assets/icons/image.svg#icon"></use>
+              </svg>
+              <p>Drag & drop an image here or click to upload</p>
+              <input type="file" id="image-upload" accept="image/*" hidden>
+            </div>
+            <canvas id="image-canvas" class="hidden"></canvas>
+          </div>
+          
+          <!-- Video Editor -->
+          <div class="editor-video hidden" id="editor-video">
+            <div class="video-dropzone" id="video-dropzone">
+              <svg class="icon" width="48" height="48" viewBox="0 0 24 24">
+                <use href="assets/icons/video.svg#icon"></use>
+              </svg>
+              <p>Drag & drop a video here or click to upload</p>
+              <input type="file" id="video-upload" accept="video/*" hidden>
+            </div>
+            <div class="video-player-container hidden" id="video-player-container">
+              <video id="video-player" controls></video>
+              <div class="video-timeline" id="video-timeline"></div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  
+  <!-- AI Assist Modal -->
+  <div class="modal hidden" id="ai-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>AI Assist</h3>
+        <button class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="ai-options">
+          <button class="ai-option" data-action="grammar">
+            <svg class="icon" width="24" height="24" viewBox="0 0 24 24">
+              <use href="assets/icons/check-circle.svg#icon"></use>
+            </svg>
+            <span>Fix Grammar</span>
+          </button>
+          <button class="ai-option" data-action="translate">
+            <svg class="icon" width="24" height="24" viewBox="0 0 24 24">
+              <use href="assets/icons/languages.svg#icon"></use>
+            </svg>
+            <span>Translate</span>
+          </button>
+          <button class="ai-option" data-action="summarize">
+            <svg class="icon" width="24" height="24" viewBox="0 0 24 24">
+              <use href="assets/icons/compress.svg#icon"></use>
+            </svg>
+            <span>Summarize</span>
+          </button>
+          <button class="ai-option" data-action="expand">
+            <svg class="icon" width="24" height="24" viewBox="0 0 24 24">
+              <use href="assets/icons/expand.svg#icon"></use>
+            </svg>
+            <span>Expand</span>
+          </button>
+        </div>
+        <div class="ai-result hidden" id="ai-result">
+          <h4>Result:</h4>
+          <div class="ai-result-content" id="ai-result-content"></div>
+          <div class="ai-actions">
+            <button class="btn" id="ai-replace-btn">Replace</button>
+            <button class="btn" id="ai-insert-btn">Insert</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Export Modal -->
+  <div class="modal hidden" id="export-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Export Options</h3>
+        <button class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="export-options">
+          <button class="export-option" data-format="txt">
+            <svg class="icon" width="24" height="24" viewBox="0 0 24 24">
+              <use href="assets/icons/file-text.svg#icon"></use>
+            </svg>
+            <span>Text (.txt)</span>
+          </button>
+          <button class="export-option" data-format="srt">
+            <svg class="icon" width="24" height="24" viewBox="0 0 24 24">
+              <use href="assets/icons/subtitles.svg#icon"></use>
+            </svg>
+            <span>Subtitles (.srt)</span>
+          </button>
+          <button class="export-option" data-format="png">
+            <svg class="icon" width="24" height="24" viewBox="0 0 24 24">
+              <use href="assets/icons/image.svg#icon"></use>
+            </svg>
+            <span>Image (.png)</span>
+          </button>
+          <button class="export-option" data-format="mp4">
+            <svg class="icon" width="24" height="24" viewBox="0 0 24 24">
+              <use href="assets/icons/video.svg#icon"></use>
+            </svg>
+            <span>Video (.mp4)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Share Modal -->
+  <div class="modal hidden" id="share-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Share Project</h3>
+        <button class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="share-link-container">
+          <input type="text" id="share-link" readonly>
+          <button class="btn" id="copy-link-btn">
+            <svg class="icon" width="18" height="18" viewBox="0 0 24 24">
+              <use href="assets/icons/copy.svg#icon"></use>
+            </svg>
+            <span>Copy</span>
+          </button>
+        </div>
+        <div class="share-options">
+          <button class="share-option">
+            <svg class="icon" width="24" height="24" viewBox="0 0 24 24">
+              <use href="assets/icons/mail.svg#icon"></use>
+            </svg>
+            <span>Email</span>
+          </button>
+          <button class="share-option">
+            <svg class="icon" width="24" height="24" viewBox="0 0 24 24">
+              <use href="assets/icons/twitter.svg#icon"></use>
+            </svg>
+            <span>Twitter</span>
+          </button>
+          <button class="share-option">
+            <svg class="icon" width="24" height="24" viewBox="0 0 24 24">
+              <use href="assets/icons/facebook.svg#icon"></use>
+            </svg>
+            <span>Facebook</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="toast"></div>
+  
+  <!-- JavaScript -->
+  <script src="scripts/utils.js"></script>
+  <script src="scripts/editor.js"></script>
+  <script src="scripts/ai.js"></script>
+  <script src="scripts/image-editor.js"></script>
+  <script src="scripts/video-editor.js"></script>
+  <script src="scripts/app.js"></script>
+</body>
+</html>

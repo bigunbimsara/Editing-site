@@ -1,0 +1,88 @@
+/* Dark Theme */
+[data-theme="dark"] {
+  --text-primary: #edf2f4;
+  --text-secondary: #8d99ae;
+  
+  --bg-light: #1a1a2e;
+  --bg-light-secondary: #16213e;
+  --bg-dark: #0f0f1a;
+  --bg-dark-secondary: #0a0a12;
+  
+  --border-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] body {
+  background-color: var(--bg-dark);
+}
+
+[data-theme="dark"] .navbar {
+  background-color: var(--bg-light);
+  border-bottom: 1px solid var(--border-color);
+}
+
+[data-theme="dark"] .sidebar {
+  background-color: var(--bg-light);
+  border-right: 1px solid var(--border-color);
+}
+
+[data-theme="dark"] .editor-toolbar {
+  background-color: var(--bg-light);
+  border-bottom: 1px solid var(--border-color);
+}
+
+[data-theme="dark"] .editor-content {
+  background-color: var(--bg-dark);
+}
+
+[data-theme="dark"] .tool-switcher {
+  background-color: var(--bg-light);
+}
+
+[data-theme="dark"] .tool-btn.active {
+  background-color: var(--bg-dark-secondary);
+}
+
+[data-theme="dark"] .font-select, 
+[data-theme="dark"] .font-size {
+  background-color: var(--bg-light);
+  color: var(--text-primary);
+  border-color: var(--border-color);
+}
+
+[data-theme="dark"] .image-dropzone,
+[data-theme="dark"] .video-dropzone {
+  border-color: var(--border-color);
+}
+
+[data-theme="dark"] .image-dropzone:hover,
+[data-theme="dark"] .video-dropzone:hover {
+  border-color: var(--primary-color);
+  background-color: rgba(67, 97, 238, 0.1);
+}
+
+[data-theme="dark"] .modal-content {
+  background-color: var(--bg-light);
+}
+
+[data-theme="dark"] .ai-option,
+[data-theme="dark"] .export-option,
+[data-theme="dark"] .share-option {
+  background-color: var(--bg-dark-secondary);
+}
+
+[data-theme="dark"] .ai-result-content {
+  background-color: var(--bg-dark-secondary);
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .project-item:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .toolbar-btn:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .btn:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
